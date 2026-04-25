@@ -1,0 +1,375 @@
+{
+  "name": "iPhone 11",
+  "category_id": 1,
+  "base_price": 20000,
+  "description": "Latest Apple iPhone with A13 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 21000,
+      "stock": 10,
+      "sku": "IP11BM-128-BLK",
+      "storage": 128,
+      "color": "Black"
+    },
+    {
+      "price": 25000,
+      "stock": 8,
+      "sku": "IP11BM-256-GRN",
+      "storage": 256,
+      "color": "Green"
+    },
+    {
+      "price": 26000,
+      "stock": 5,
+      "sku": "IP11BM-512-WHT",
+      "storage": 512,
+      "color": "White"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A13 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+
+
+
+{
+  "name": "iPhone 12",
+  "category_id": 1,
+  "base_price": 30000,
+  "description": "Latest Apple iPhone with A14 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 31000,
+      "stock": 10,
+      "sku": "IP12BM-128-BLK",
+      "storage": 128,
+      "color": "Black"
+    },
+    {
+      "price": 35000,
+      "stock": 8,
+      "sku": "IP12BM-256-GRN",
+      "storage": 256,
+      "color": "Green"
+    },
+    {
+      "price": 36000,
+      "stock": 5,
+      "sku": "IP12BM-512-WHT",
+      "storage": 512,
+      "color": "White"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A14 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+
+{
+  "name": "iPhone 13",
+  "category_id": 1,
+  "base_price": 40000,
+  "description": "Latest Apple iPhone with A15 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 41000,
+      "stock": 10,
+      "sku": "IP13BM-128-STR",
+      "storage": 128,
+      "color": "Starlight"
+    },
+    {
+      "price": 45000,
+      "stock": 8,
+      "sku": "IP13BM-256-MDN",
+      "storage": 256,
+      "color": "Midnight"
+    },
+    {
+      "price": 46000,
+      "stock": 5,
+      "sku": "IP13BM-512-BLU",
+      "storage": 512,
+      "color": "Blue"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A15 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+{
+  "name": "iPhone 14",
+  "category_id": 1,
+  "base_price": 50000,
+  "description": "Latest Apple iPhone with A16 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 51000,
+      "stock": 10,
+      "sku": "IP14BM-128-BLK",
+      "storage": 128,
+      "color": "Midnight"
+    },
+    {
+      "price": 55000,
+      "stock": 8,
+      "sku": "IP14BM-256-BLU",
+      "storage": 256,
+      "color": "Starlight"
+    },
+    {
+      "price": 56000,
+      "stock": 5,
+      "sku": "IP14BM-512-RED",
+      "storage": 512,
+      "color": "Red"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A16 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+{
+  "name": "iPhone 15",
+  "category_id": 1,
+  "base_price": 60000,
+  "description": "Latest Apple iPhone with A17 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 61000,
+      "stock": 10,
+      "sku": "IP15BM-128-BLK",
+      "storage": 128,
+      "color": "Black"
+    },
+    {
+      "price": 65000,
+      "stock": 8,
+      "sku": "IP15BM-256-BLU",
+      "storage": 256,
+      "color": "Blue"
+    },
+    {
+      "price": 66000,
+      "stock": 5,
+      "sku": "IP15BM-512-GRN",
+      "storage": 512,
+      "color": "Green"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A17 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+
+
+{
+  "name": "iPhone 16",
+  "category_id": 1,
+  "base_price": 70000,
+  "description": "Latest Apple iPhone with A18 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 70000,
+      "stock": 10,
+      "sku": "IP16BM-128-BLK",
+      "storage": 128,
+      "color": "Black"
+    },
+    {
+      "price": 75000,
+      "stock": 8,
+      "sku": "IP16BM-256-PNK",
+      "storage": 256,
+      "color": "Pink"
+    },
+    {
+      "price": 76000,
+      "stock": 5,
+      "sku": "IP16BM-512-WHT",
+      "storage": 512,
+      "color": "White"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A18 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+
+
+
+
+{
+  "name": "iPhone 17",
+  "category_id": 1,
+  "base_price": 89999,
+  "description": "Latest Apple iPhone with A19 Pro chip and titanium design.",
+  "brand": "Apple",
+  "variants": [
+    {
+      "price": 89999,
+      "stock": 10,
+      "sku": "IP17BM-128-BLK",
+      "storage": 128,
+      "color": "Black"
+    },
+    {
+      "price": 99999,
+      "stock": 8,
+      "sku": "IP17BM-256-BLU",
+      "storage": 256,
+      "color": "Blue"
+    },
+    {
+      "price": 100000,
+      "stock": 5,
+      "sku": "IP17BM-512-WHT",
+      "storage": 512,
+      "color": "White"
+    }
+  ],
+  "specs": [
+    {
+      "key": "Display",
+      "value": "6.1-inch Super Retina XDR"
+    },
+    {
+      "key": "Chip",
+      "value": "A19 Pro"
+    },
+    {
+      "key": "Camera",
+      "value": "48MP Main Camera"
+    },
+    {
+      "key": "Battery",
+      "value": "Up to 29 hours video playback"
+    }
+  ]
+}
+
+
+

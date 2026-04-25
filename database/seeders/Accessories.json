@@ -1,0 +1,273 @@
+[
+  {
+    "name": "Apple MagSafe Charger",
+    "category_id": 2,
+    "base_price": 2990,
+    "description": "Wireless charger with MagSafe alignment for iPhone.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 2990,
+        "stock": 20,
+        "sku": "MAGSAFE-001",
+        "color": "White"
+      }
+    ],
+    "specs": [
+      { "key": "Power", "value": "15W" },
+      { "key": "Compatibility", "value": "iPhone 12 and later" }
+    ]
+  },
+
+
+
+  {
+    "name": "Apple 20W USB-C Power Adapter",
+    "category_id": 2,
+    "base_price": 1190,
+    "description": "Fast charging USB-C power adapter.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 1190,
+        "stock": 30,
+        "sku": "USB-C-20W",
+        "color": "White"
+      }
+    ],
+    "specs": [
+      { "key": "Output", "value": "20W" },
+      { "key": "Port", "value": "USB-C" }
+    ]
+  },
+
+
+
+
+
+  {
+    "name": "Lightning to USB-C Cable (1m)",
+    "category_id": 2,
+    "base_price": 990,
+    "description": "Apple lightning cable for fast charging and data transfer.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 990,
+        "stock": 50,
+        "sku": "LGT-USB-C-1M",
+        "color": "White"
+      }
+    ],
+    "specs": [
+      { "key": "Length", "value": "1 meter" },
+      { "key": "Connector", "value": "Lightning to USB-C" }
+    ]
+  },
+
+
+
+
+
+
+  {
+    "name": "iPhone Silicone Case",
+    "category_id": 2,
+    "base_price": 2490,
+    "description": "Soft-touch silicone case for iPhone.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 2490,
+        "stock": 15,
+        "sku": "CASE-SIL-BLK",
+        "color": "Black"
+      },
+      {
+        "price": 2490,
+        "stock": 10,
+        "sku": "CASE-SIL-BLU",
+        "color": "Blue"
+      }
+    ],
+    "specs": [
+      { "key": "Material", "value": "Silicone" },
+      { "key": "Protection", "value": "Shock resistant" }
+    ]
+  },
+
+
+
+
+
+
+
+
+  {
+    "name": "Tempered Glass Screen Protector",
+    "category_id": 2,
+    "base_price": 299,
+    "description": "Scratch-resistant tempered glass for iPhone.",
+    "brand": "Generic",
+    "variants": [
+      {
+        "price": 299,
+        "stock": 100,
+        "sku": "GLASS-001",
+        "color": "Clear"
+      }
+    ],
+    "specs": [
+      { "key": "Hardness", "value": "9H" },
+      { "key": "Thickness", "value": "0.3mm" }
+    ]
+  },
+
+
+
+
+
+
+
+
+  {
+    "name": "AirPods Pro (2nd Gen)",
+    "category_id": 2,
+    "base_price": 14990,
+    "description": "Wireless earbuds with active noise cancellation.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 14990,
+        "stock": 12,
+        "sku": "AIRPODS-PRO2",
+        "color": "White"
+      }
+    ],
+    "specs": [
+      { "key": "Feature", "value": "Noise Cancellation" },
+      { "key": "Battery", "value": "Up to 6 hours listening time" }
+    ]
+  },
+
+
+
+
+
+
+
+
+
+  {
+    "name": "Apple EarPods (Lightning)",
+    "category_id": 2,
+    "base_price": 1290,
+    "description": "Wired earphones with Lightning connector.",
+    "brand": "Apple",
+    "variants": [
+      {
+        "price": 1290,
+        "stock": 25,
+        "sku": "EARPODS-LGT",
+        "color": "White"
+      }
+    ],
+    "specs": [
+      { "key": "Connector", "value": "Lightning" },
+      { "key": "Audio", "value": "High-quality sound" }
+    ]
+  },
+
+
+
+
+
+
+
+
+
+  {
+    "name": "Power Bank 10000mAh",
+    "category_id": 2,
+    "base_price": 999,
+    "description": "Portable charger with fast charging support.",
+    "brand": "Anker",
+    "variants": [
+      {
+        "price": 999,
+        "stock": 40,
+        "sku": "PB-10K-BLK",
+        "color": "Black"
+      }
+    ],
+    "specs": [
+      { "key": "Capacity", "value": "10000mAh" },
+      { "key": "Output", "value": "Fast Charge" }
+    ]
+  },
+
+
+
+
+
+
+
+
+
+
+
+  {
+    "name": "Car Phone Mount",
+    "category_id": 2,
+    "base_price": 499,
+    "description": "Adjustable car mount holder for smartphones.",
+    "brand": "Baseus",
+    "variants": [
+      {
+        "price": 499,
+        "stock": 60,
+        "sku": "CAR-MOUNT-01",
+        "color": "Black"
+      }
+    ],
+    "specs": [
+      { "key": "Mount Type", "value": "Dashboard" },
+      { "key": "Rotation", "value": "360°" }
+    ]
+  },
+
+
+
+
+
+
+
+
+
+  {
+    "name": "Wireless Charging Stand",
+    "category_id": 2,
+    "base_price": 1490,
+    "description": "Stand-type wireless charger for desk use.",
+    "brand": "Ugreen",
+    "variants": [
+      {
+        "price": 1490,
+        "stock": 18,
+        "sku": "WCH-STAND-01",
+        "color": "Black"
+      }
+    ],
+    "specs": [
+      { "key": "Power", "value": "15W" },
+      { "key": "Orientation", "value": "Vertical/Horizontal" }
+    ]
+  }
+
+
+
+
+
+
+
+]

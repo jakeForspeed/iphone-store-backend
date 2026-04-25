@@ -1,0 +1,536 @@
+1. Project Overview:
+- A mini iPhone e-commerce store where users can browse, filter, and buy iPhones and accessories.
+
+2. Tech Stack:
+- Backend: Laravel API version 13 + Sanctum + Spatie.
+- Frontend: ReactJS (Vite latest + Tailwind latest).
+- Database: sqlite (later upgrade to mysql).
+
+3. Features:
+- RBAC
+- Admin can Manage: Categories, Products, Users, Orders, Reports.
+- Customer can view Products, manage cart, create Orders.
+- public page can view featured iphones, and accessories.
+- public page can view and filter iphone products.
+- public page can view and filter accessories products.
+- Public ProductController (Index(Product List), Show, Feature)
+- Admin ProductController (Store, Update, Delete)
+- Carts, Orders, Users, Reports later.
+
+4. Progress:
+- RBAC - done
+- Admin Category Management - done.
+- Admin Product Management (implemented index,store,update,delete).
+- Public Product (show, featured)
+
+
+5. Problem:
+- Public View Products
+- (Public)  I have to menu page Iphones and Accessories
+- (Public) Dispay Iphones products on Iphone Page & Accessories on Accessories Page.
+
+6. Note:
+- Focus on Backend only.
+- Testing using Postman.
+- Carts, Orders, & Payments will proceed later.
+
+7. Current Folder Structure (Backend):
+
+app/Http/Controller/api/v1/auth/AuthController.php
+app/Http/Controller/api/v1/admin/CategoryController.php
+app/Http/Controller/api/v1/admin/ProductController.php
+
+8. Current Code:
+
+api.php:
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\api\v1\auth\AuthController;
+use App\Http\Controllers\api\v1\admin\CategoryController;
+use App\Http\Controllers\api\v1\public\ProductController as PublicProductController;
+use App\Http\Controllers\api\v1\admin\ProductController as AdminProductController;
+Route::prefix('v1')->group(function () {
+    Route::prefix('auth')->group(function () {
+        Route::post('/login', [AuthController::class, 'login'])
+            ->middleware('throttle:10,1');
+        Route::post('/register', [AuthController::class, 'register'])
+            ->middleware('throttle:5,1');
+    });
+    Route::prefix('products')->group(function () {
+        Route::get('/featured', [PublicProductController::class, 'featured']);
+        Route::get('/', [PublicProductController::class, 'index']);
+        Route::get('/{product}', [PublicProductController::class, 'show']);
+    });
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::prefix('auth')->group(function () {
+            Route::get('/me', [AuthController::class, 'me']);
+            Route::post('/logout', [AuthController::class, 'logout']);
+        });
+        Route::prefix('admin')
+            ->middleware('role:admin')
+            ->group(function () {
+                Route::apiResource('products', AdminProductController::class);
+                Route::apiResource('categories', CategoryController::class);
+            });
+    });
+});
+
+
+
+AdminProductController:
+<?php
+
+namespace App\Http\Controllers\api\v1\admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
+use App\Http\Resources\ProductResource;
+use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\ProductSpec;
+use App\Models\ProductVariant;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+class ProductController extends Controller
+{
+    /**
+     * ✅ Admin Product List (with pagination)
+     */
+    public function index(Request $request)
+    {
+        $products = Product::with(['variants', 'specs'])
+            ->latest()
+            ->paginate(10);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Product list',
+            'data' => ProductResource::collection($products),
+            'meta' => [
+                'current_page' => $products->currentPage(),
+                'last_page' => $products->lastPage(),
+                'per_page' => $products->perPage(),
+                'total' => $products->total(),
+            ]
+        ]);
+    }
+
+    public function store(StoreProductRequest $request)
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+
+            // Create Product
+            $product = Product::create([
+                'name' => $data['name'],
+                'slug' => Str::slug($data['name']) . '-' . uniqid(),
+                'description' => $data['description'] ?? null,
+                'category_id' => $data['category_id'],
+                'base_price' => $data['base_price'] ?? 0,
+            ]);
+
+            // Specs
+            if (!empty($data['specs'])) {
+                foreach ($data['specs'] as $spec) {
+                    ProductSpec::create([
+                        'product_id' => $product->id,
+                        'key' => $spec['key'],
+                        'value' => $spec['value'],
+                    ]);
+                }
+            }
+
+            // Variants
+            foreach ($data['variants'] as $variant) {
+                ProductVariant::create([
+                    'product_id' => $product->id,
+                    'sku' => $variant['sku'] ?? strtoupper(Str::random(8)),
+                    'price' => $variant['price'],
+                    'stock' => $variant['stock'],
+                    'color' => $variant['color'] ?? null,
+                    'storage' => $variant['storage'] ?? null,
+                ]);
+            }
+
+            DB::commit();
+
+            return new ProductResource($product->load(['variants', 'specs']));
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'message' => 'Failed to create product',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function update(UpdateProductRequest $request, Product $product)
+    {
+
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+
+            // Update Product
+            $product->update([
+                'name' => $data['name'] ?? $product->name,
+                'slug' => isset($data['name']) && $data['name'] !== $product->name
+                    ? Str::slug($data['name']) . '-' . uniqid()
+                    : $product->slug,
+                'description' => $data['description'] ?? $product->description,
+                'category_id' => $data['category_id'] ?? $product->category_id,
+                'base_price' => $data['base_price'] ?? $product->base_price,
+            ]);
+
+            /**
+             * ✅ Variants handling
+             * - use array_key_exists to allow empty array (clear variants)
+             */
+            if (array_key_exists('variants', $data)) {
+
+                ProductVariant::where('product_id', $product->id)->forceDelete();
+
+                foreach ($data['variants'] as $variant) {
+                    ProductVariant::create([
+                        'product_id' => $product->id,
+                        'sku' => $variant['sku'] ?? strtoupper(Str::random(8)),
+                        'price' => $variant['price'],
+                        'stock' => $variant['stock'],
+                        'color' => $variant['color'] ?? null,
+                        'storage' => $variant['storage'] ?? null,
+                    ]);
+                }
+            }
+
+            /**
+             * ✅ Specs handling
+             */
+            if (array_key_exists('specs', $data)) {
+
+                ProductSpec::where('product_id', $product->id)->delete();
+
+                foreach ($data['specs'] as $spec) {
+                    ProductSpec::create([
+                        'product_id' => $product->id,
+                        'key' => $spec['key'],
+                        'value' => $spec['value'],
+                    ]);
+                }
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Product updated successfully',
+                'data' => new ProductResource($product->load(['variants', 'specs']))
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Failed to update product',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function destroy(Product $product) {
+
+        DB::beginTransaction();
+
+        try {
+            $product->variants()->delete();
+            $product->specs()->delete();
+            $product->images()->delete();
+            $product->delete();
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Product deleted successfully'
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Failed to delete product',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+
+    }
+}
+
+PublicProductController:
+<?php
+
+namespace App\Http\Controllers\api\v1\public;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\ProductResource;
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\Request;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        // filtering, search, pagination
+    }
+
+    public function show(Product $product)
+    {
+        $product->load([
+            'category',
+            'variants',
+            'specs',
+            'images'
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'data' => $product
+        ]);
+    }
+
+    public function featured()
+    {
+        // Get category dynamically
+        $iphoneCategory = Category::where('name', 'iPhone')->first();
+        $accessoryCategories = Category::whereIn('name', ['Accessories', 'Chargers', 'Cables'])->pluck('id');
+
+        $iphones = Product::with(['variants', 'category'])
+            ->when($iphoneCategory, fn($q) => $q->where('category_id', $iphoneCategory->id))
+            ->latest()
+            ->take(6)
+            ->get();
+
+        $accessories = Product::with(['variants', 'category'])
+            ->whereIn('category_id', $accessoryCategories)
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return response()->json([
+            'iphones' => ProductResource::collection($iphones),
+            'accessories' => ProductResource::collection($accessories),
+        ]);
+    }
+}
+
+# Migrations:
+Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->text('description')->nullable();
+            $table->string('brand')->default('Apple');
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->decimal('base_price', 10, 2)->nullable();
+            $table->string('thumbnail')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->index('category_id');
+            $table->softDeletes();
+            $table->timestamps();
+        });
+Schema::create('product_variants', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->string('sku');
+            $table->unique(['product_id', 'sku']);
+            $table->decimal('price', 10, 2)->index();
+            $table->integer('stock')->default(0);
+            $table->integer('storage')->nullable()->index();
+            $table->string('color')->nullable();
+            $table->boolean('is_default')->default(false);
+            $table->string('image')->nullable();
+            $table->index(['product_id', 'storage']);
+            $table->softDeletes();
+            $table->timestamps();
+        });
+Schema::create('product_specs', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->string('key');
+            $table->string('value');
+            $table->index('product_id');
+            $table->softDeletes();
+            $table->timestamps();
+        });
+Schema::create('product_images', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('variant_id')->nullable()->constrained('product_variants')->cascadeOnDelete();
+            $table->string('image_path');
+            $table->index('product_id');
+            $table->index('variant_id');
+            $table->softDeletes();
+            $table->timestamps();
+        });
+#Model:
+class Product extends Model
+{
+    use SoftDeletes;
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+        'brand',
+        'category_id',
+        'base_price',
+        'thumbnail',
+        'is_active'
+    ];
+    protected $casts = [
+        'is_active' => 'boolean',
+        'base_price' => 'decimal:2',
+    ];
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+    public function getThumbnailUrlAttribute()
+    {
+        return $this->thumbnail
+            ? asset('storage/' . $this->thumbnail)
+            : null;
+    }
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+    public function variants()
+    {
+        return $this->hasMany(ProductVariant::class)->orderBy('price');
+    }
+    public function specs()
+    {
+        return $this->hasMany(ProductSpec::class);
+    }
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+}
+class ProductVariant extends Model
+{
+    use SoftDeletes;
+    protected $fillable = [
+        'product_id',
+        'sku',
+        'price',
+        'stock',
+        'color',
+        'storage',
+        'image',
+        'is_default'
+    ];
+    protected $casts = [
+        'price' => 'decimal:2',
+        'stock' => 'integer',
+        'storage' => 'integer',
+        'is_default' => 'boolean',
+    ];
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class, 'variant_id')->latest();
+    }
+    public function getStorageLabelAttribute()
+    {
+        return $this->storage ? $this->storage . 'GB' : null;
+    }
+    public function getIsInStockAttribute()
+    {
+        return $this->stock > 0;
+    }
+    public function getFormattedPriceAttribute()
+    {
+        return number_format($this->price, 2);
+    }
+    public function scopeInStock($query)
+    {
+        return $query->where('stock', '>', 0);
+    }
+}
+class ProductSpec extends Model
+{
+    use SoftDeletes;
+    protected $fillable = [
+        'product_id',
+        'key',
+        'value'
+    ];
+    protected $casts = [
+        'product_id' => 'integer',
+    ];
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+    public function setKeyAttribute($value)
+    {
+        $this->attributes['key'] = strtolower(trim($value));
+    }
+}
+
+class ProductImage extends Model
+{
+    use SoftDeletes;
+    protected $fillable = [
+        'product_id',
+        'variant_id',
+        'image_path'
+    ];
+    protected $casts = [
+        'product_id' => 'integer',
+        'variant_id' => 'integer',
+    ];
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+    public function variant()
+    {
+        return $this->belongsTo(ProductVariant::class, 'variant_id');
+    }
+    public function getUrlAttribute()
+    {
+        return $this->image_path
+            ? asset('storage/' . $this->image_path)
+            : null;
+    }
+    public function scopeForProduct($query)
+    {
+        return $query->whereNull('variant_id');
+    }
+    public function scopeForVariant($query)
+    {
+        return $query->whereNotNull('variant_id');
+    }
+}
+
+
+
+
+
